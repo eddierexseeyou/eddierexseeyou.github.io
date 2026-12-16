@@ -31,6 +31,7 @@
         <a href="#umi">灵巧手 UMI</a>
         <a href="#so100">双臂平台</a>
         <a href="#mimic">Mimic</a>
+        <a href="#da-moe">DA-MoE</a>
         <a href="#slam">SLAM</a>
       </nav>
     </div>
@@ -236,10 +237,38 @@
       </div>
     </section>
 
+    <section class="project-section section-paper" id="da-moe">
+      <div class="section-shell">
+        <header class="project-heading">
+          <div>
+            <p class="section-index">06 / MULTI-MODE LOCOMOTION</p>
+            <h2>DA-MoE</h2>
+            <cite class="paper-title" lang="en">Unified Heterogeneous Quadrupedal Locomotion via a Domain-Auxiliary Mixture of Experts Policy</cite>
+          </div>
+          <div class="project-intro">
+            <p class="publication"><strong>Accepted</strong> IEEE Robotics and Automation Letters · Dec 2026</p>
+            <p>四足、直立与倒立行走对身体姿态和支撑方式的要求差异显著。DA-MoE 将各模式的专属控制策略与跨模式共享特征分开学习，使同一套策略能在多种地形上按指令切换三种步态。</p>
+          </div>
+        </header>
+        <div class="slam-layout">
+          <div class="featured-video">
+            <video controls playsinline preload="none" poster="assets/posters/da-moe.webp" src="media/da-moe.mp4" aria-label="DA-MoE 四足行走、倒立行走与直立行走实机演示"></video>
+            <div class="video-label"><span>REAL ROBOT DEMO</span><strong>03:06</strong></div>
+          </div>
+          <div class="slam-flow">
+            <article><span>01</span><div><h3>双分支专家路由</h3><p>按指令选定姿态专属专家，同时从 3 个辅助专家中动态选取 2 个，共享跨模式运动特征。</p></div></article>
+            <article><span>02</span><div><h3>路由条件调制 · RC-FiLM</h3><p>根据两条分支的路由结果缩放和平移专家网络的特征，使控制输出适应当前专家组合。</p></div></article>
+            <article><span>03</span><div><h3>分模式优势归一化 · MAN</h3><p>在各行走模式内独立归一化优势估计，减小不同模式在联合训练中的策略更新尺度差异。</p></div></article>
+            <article class="secondary-role"><span>04</span><div><h3>实机部署 · Unitree Go2</h3><p>策略以 50 Hz 运行，依据本体感知历史与模式指令生成动作，部署时无需地形扫描。</p></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="project-section section-paper" id="slam">
       <div class="section-shell">
         <header class="project-heading reveal">
-          <div><p class="section-index">06 / FIELD ROBOTICS</p><h2>车狗协同自主巡检</h2><p class="project-subtitle">让四足机器人在真实场地稳定定位、导航并执行巡检任务</p></div>
+          <div><p class="section-index">07 / FIELD ROBOTICS</p><h2>车狗协同自主巡检</h2><p class="project-subtitle">让四足机器人在真实场地稳定定位、导航并执行巡检任务</p></div>
           <div class="project-intro"><p class="role-label">SLAM 主要负责人</p><p>我的工作重点是四足机器人侧的 SLAM 与导航闭环；同时参与任务调度、状态回传、车狗对接及现场系统联调。</p><div class="tag-row"><span>LiDAR SLAM</span><span>Localization</span><span>Navigation</span><span>ROS</span><span>Field Deployment</span></div></div>
         </header>
         <div class="slam-layout">
