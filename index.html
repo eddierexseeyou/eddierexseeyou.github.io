@@ -27,6 +27,8 @@
       </button>
       <nav class="site-nav" id="site-nav" aria-label="主导航">
         <a href="#holistic">HolisticVLA</a>
+        <a href="#competition">比赛经历</a>
+        <a href="#umi">灵巧手 UMI</a>
         <a href="#so100">双臂平台</a>
         <a href="#mimic">Mimic</a>
         <a href="#slam">SLAM</a>
@@ -39,7 +41,7 @@
       <div class="hero-copy reveal">
         <p class="eyebrow">ROBOTICS PORTFOLIO · WEN TIANXIANG</p>
         <h1>项目与实机演示</h1>
-        <p class="hero-lead">人形机器人全身操作、双臂自主操作、高动态动作控制与四足机器人 SLAM。</p>
+        <p class="hero-lead">人形机器人全身操作、电力巡检与电柜操作、UMI 灵巧手、双臂自主操作、高动态动作控制与四足机器人 SLAM。</p>
       </div>
     </section>
 
@@ -49,11 +51,12 @@
           <div>
             <p class="section-index">01 / FEATURED RESEARCH</p>
             <h2>HolisticVLA</h2>
-            <p class="project-subtitle">面向接触丰富灵巧交互的人形机器人全身移动操作</p>
+            <p class="publication"><strong>Accepted</strong> IEEE Robotics and Automation Letters · Dec 2026</p>
+            <cite class="paper-title" lang="en">Humanoid Loco-Manipulation with Force Awareness and Task Stage Guidance for Contact-Rich Dexterous Interaction</cite>
           </div>
           <div class="project-intro">
-            <p class="role-label">核心负责人 · 第一作者工作</p>
-            <p>围绕“高层策略是否理解接触与任务阶段、低层控制是否能稳定执行”这一核心矛盾，构建从力觉语义建模到全身控制的双层系统。</p>
+            <p class="role-label">核心负责人 · 论文第一作者</p>
+            <p>针对人形机器人移动操作中的接触变化与任务阶段切换，将力觉感知、阶段预测与全身运动控制相结合，使机器人在行走、下蹲和抓取过程中协调姿态与手部动作。</p>
             <div class="tag-row"><span>VLA</span><span>Force Awareness</span><span>Task Stage</span><span>Whole-Body Control</span><span>Sim2Real</span></div>
           </div>
         </header>
@@ -117,10 +120,50 @@
       </div>
     </section>
 
+    <section class="project-section section-paper showcase" id="competition">
+      <div class="section-shell">
+        <p class="section-index">02 / COMPETITION · 战队领队</p>
+        <h2><span>2026 物理 AI + 电力场景</span> <span>Sim2Real 挑战赛</span> <strong>实操赛第一</strong></h2>
+        <p class="case-subtitle">电力巡检与电柜操作</p>
+        <div class="case-route">
+          <div>
+            <h3>自主导航与到柜对准</h3>
+            <p>G1-D 基于激光雷达 SLAM 实现自主定位，沿规划路径依次通过两个巡检点。接近目标电柜后，系统根据柜面几何特征估计距离与航向偏差，闭环调节机器人与柜面的间距和朝向，使机械臂从一致的相对位姿开始操作。</p>
+            <div class="case-stats"><span>实机巡检用时<b>61 s</b></span><span>定位误差范围<b>1.34–3.95 cm</b></span></div>
+          </div>
+          <video controls playsinline preload="none" aria-label="激光雷达 SLAM 巡检" poster="assets/posters/route.webp" src="media/route.mp4"></video>
+        </div>
+        <h3>电柜操作与实机验证</h3>
+        <p>团队将三类器件的操作要求落实到控制程序中，分别约束夹持、下压和旋转动作。交付验证覆盖器件触发、目标到位以及操作后的安全退出。</p>
+        <div class="case-grid">
+          <article><video controls playsinline preload="none" aria-label="空气开关" poster="assets/posters/switch.webp" src="media/switch.mp4"></video><h4>空气开关</h4><p>对准并夹稳拨杆，平稳下拨后退出。核对开关位置，减少冲击和接触面损伤。</p></article>
+          <article><video controls playsinline preload="none" aria-label="按压式按钮" poster="assets/posters/button.webp" src="media/button.mp4"></video><h4>按压式按钮</h4><p>沿按钮轴线接近，限制下压幅度，触发后短暂停留再释放，避免过压。</p></article>
+          <article><video controls playsinline preload="none" aria-label="旋转式旋钮" poster="assets/posters/knob.webp" src="media/knob.mp4"></video><h4>旋转式旋钮</h4><p>双爪包覆旋钮，通过重定向逆运动学约束绕柜面法向的旋转，减少横向偏移和倾斜。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section section-night showcase" id="umi">
+      <div class="section-shell">
+        <p class="section-index">03 / DEXTEROUS MANIPULATION · 具身算法部核心负责人</p>
+        <h2>肌电驱动的 UMI 灵巧手</h2>
+        <h3>01　遥操作与数据采集</h3>
+        <p>腕带采集前臂肌电信号，emg2pose 估计手部姿态并映射到 O6 灵巧手。VIVE 追踪器记录手腕位姿，OAK 相机采集近距离视角，将手指动作与操作画面对应起来。</p>
+        <button class="figure-button" data-lightbox="assets/figures/umi.png"><img width="1774" height="887" src="assets/figures/umi.png" alt="UMI 肌电遥操作与数采架构"><span>点击放大</span></button>
+        <h3>02　真机与仿真平台</h3>
+        <button class="figure-button" data-lightbox="assets/figures/H75.png"><img width="2560" height="1440" src="assets/figures/H75.png" alt="机械臂仿真与真机控制：MuJoCo 仿真环境和真机控制程序"><span>点击放大</span></button>
+        <h3>03　强化学习抓取训练</h3>
+        <p>在仿真中训练灵巧手抓取不同形状的物体。下图展示了 Grasp 任务中手掌朝向、手指包络与物体接触位置的变化。</p>
+        <button class="figure-button" data-lightbox="assets/figures/grasp.png"><img width="1592" height="720" src="assets/figures/grasp.png" alt="Grasp 任务中的多种抓取姿态"><span>点击放大</span></button>
+        <h3>04　真机抓取与移放</h3>
+        <video controls playsinline preload="none" aria-label="灵巧手桌面抓取与移放" poster="assets/posters/umi.webp" src="media/umi.mp4"></video>
+      </div>
+    </section>
+
     <section class="project-section section-paper" id="so100">
       <div class="section-shell project-layout">
         <div class="project-media reveal">
-          <p class="section-index">02 / IMITATION LEARNING</p>
+          <p class="section-index">04 / IMITATION LEARNING</p>
           <div class="portrait-video">
             <video controls playsinline preload="metadata" poster="assets/posters/so100-first-frame.webp">
               <source src="media/so100.mp4" type="video/mp4">
@@ -146,7 +189,7 @@
     <section class="project-section section-night" id="mimic">
       <div class="section-shell project-layout project-layout-reverse">
         <div class="project-detail reveal">
-          <p class="section-index">03 / WHOLE-BODY CONTROL</p>
+          <p class="section-index">05 / WHOLE-BODY CONTROL</p>
           <p class="role-label">核心负责人 · 强化学习与 Sim2Real</p>
           <h2>G1 高动态<br>动作系统</h2>
           <p class="project-en">Motion Imitation · Basketball · Whole-Body Control</p>
@@ -176,7 +219,7 @@
     <section class="project-section section-paper" id="slam">
       <div class="section-shell">
         <header class="project-heading reveal">
-          <div><p class="section-index">04 / FIELD ROBOTICS</p><h2>车狗协同自主巡检</h2><p class="project-subtitle">让四足机器人在真实场地稳定定位、导航并执行巡检任务</p></div>
+          <div><p class="section-index">06 / FIELD ROBOTICS</p><h2>车狗协同自主巡检</h2><p class="project-subtitle">让四足机器人在真实场地稳定定位、导航并执行巡检任务</p></div>
           <div class="project-intro"><p class="role-label">SLAM 主要负责人</p><p>我的工作重点是四足机器人侧的 SLAM 与导航闭环；同时参与任务调度、状态回传、车狗对接及现场系统联调。</p><div class="tag-row"><span>LiDAR SLAM</span><span>Localization</span><span>Navigation</span><span>ROS</span><span>Field Deployment</span></div></div>
         </header>
         <div class="slam-layout">
