@@ -14,14 +14,14 @@ python serve.py
 
 ## 发布到 GitHub Pages
 
-1. 在 GitHub 创建公开仓库 `eddierexwoker.github.io`。
+1. 在 GitHub 创建公开仓库 `eddierexseeyou.github.io`。
 2. 在本目录初始化并推送：
 
 ```bash
 git init -b main
 git add .
 git commit -m "Add robotics portfolio"
-git remote add origin https://github.com/eddierexwoker/eddierexwoker.github.io.git
+git remote add origin https://github.com/eddierexseeyou/eddierexseeyou.github.io.git
 git push -u origin main
 ```
 
