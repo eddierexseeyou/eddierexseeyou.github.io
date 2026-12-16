@@ -263,3 +263,17 @@ button { color: inherit; font: inherit; }
 #competition h2 span + span { display:inline-block; }
 #competition h2 strong { vertical-align:middle; font-size:.48em; letter-spacing:.01em; white-space:nowrap; }
 #competition .case-subtitle { font-size:clamp(19px,2vw,28px); color:var(--teal); font-weight:650; opacity:1; }
+.agent-flow { margin-top:40px; padding:clamp(22px,4vw,52px); border-radius:var(--radius); background:var(--paper-2); }
+.showcase .agent-flow h3 { margin:12px 0; padding:0; border:0; text-wrap:balance; }
+.agent-flow ol { list-style:none; padding:0; margin:30px 0 0; counter-reset:step; }
+.agent-flow li { border-top:1px solid var(--line); padding-top:16px; counter-increment:step; }
+.agent-flow li::before { content:counter(step,decimal-leading-zero); font-weight:700; color:var(--teal); }
+.showcase .agent-flow h4 { margin-top:6px; }
+.showcase .agent-flow li p { margin-bottom:0; }
+.agent-flow :is(h4,dt) code { display:block; color:var(--teal); font-size:13px; font-weight:500; overflow-wrap:anywhere; }
+.showcase .agent-flow .skill-heading { margin-top:40px; }
+.panel-skills { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; margin:0; background:var(--line); border-radius:14px; overflow:hidden; }
+.panel-skills div { padding:20px; background:var(--paper); }
+.panel-skills dt { font-size:17px; font-weight:700; }
+.panel-skills dd { margin:8px 0 0; font-size:15px; color:var(--ink-2); }
+@media(max-width:900px) { .panel-skills { grid-template-columns:1fr; } }

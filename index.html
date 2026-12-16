@@ -140,6 +140,26 @@
           <article><video controls playsinline preload="none" aria-label="按压式按钮" poster="assets/posters/button.webp" src="media/button.mp4"></video><h4>按压式按钮</h4><p>沿按钮轴线接近，限制下压幅度，触发后短暂停留再释放，避免过压。</p></article>
           <article><video controls playsinline preload="none" aria-label="旋转式旋钮" poster="assets/posters/knob.webp" src="media/knob.mp4"></video><h4>旋转式旋钮</h4><p>双爪包覆旋钮，通过重定向逆运动学约束绕柜面法向的旋转，减少横向偏移和倾斜。</p></article>
         </div>
+        <section class="agent-flow" aria-labelledby="agent-title">
+          <p class="section-index">AGENTIC ROBOTICS / 赛后架构设计</p>
+          <h3 id="agent-title">PanelAgent · 电柜巡检与操作智能体</h3>
+          <p>PanelAgent 面向 G1-D 编排巡检与电柜操作任务。每项技能通过 <code>SKILL.md</code> 定义执行条件、输入参数与完成判据，由配套工具调用机器人控制接口。</p>
+          <ol class="case-grid">
+            <li><h4>任务规划 <code>TaskPlanner</code></h4><p>解析巡检点、目标柜位与器件类型，编排导航和对准任务，再按目标器件选择对应的操作技能。</p></li>
+            <li><h4>技能调度 <code>SkillRouter</code></h4><p>按技能标识加载配置，检查前置条件，将柜位、器件编号与目标状态传递给执行工具。</p></li>
+            <li><h4>执行监控 <code>ExecutionMonitor</code></h4><p>跟踪定位、对准与器件反馈。对准超差时阻止操作，结果不确定时保留现场记录并请求人工复核。</p></li>
+          </ol>
+          <h4 class="skill-heading">G1-D 技能库设计</h4>
+          <p>巡检导航 → 柜面对准 → 按器件选用拨动、按压或旋转技能 → 状态核验</p>
+          <dl class="panel-skills">
+            <div><dt>巡检导航<code>g1d-patrol-route</code></dt><dd>按任务清单访问巡检点，回传已到达点位与当前定位状态。</dd></div>
+            <div><dt>柜面对准<code>g1d-align-cabinet</code></dt><dd>估计柜距与航向偏差，调整机身位姿并报告对准结果。</dd></div>
+            <div><dt>空气开关拨动<code>g1d-toggle-breaker</code></dt><dd>根据目标档位选择拨动方向，完成夹持与拨动后退出。</dd></div>
+            <div><dt>按钮按压<code>g1d-press-button</code></dt><dd>沿按钮轴线执行限幅按压，保持后释放，记录触发反馈。</dd></div>
+            <div><dt>旋钮旋转<code>g1d-turn-knob</code></dt><dd>围绕旋钮轴线旋转至目标角度，松开后撤回末端。</dd></div>
+            <div><dt>器件状态核验<code>g1d-verify-state</code></dt><dd>比对观测状态与目标状态，区分已到位、未到位和无法判定。</dd></div>
+          </dl>
+        </section>
       </div>
     </section>
 
